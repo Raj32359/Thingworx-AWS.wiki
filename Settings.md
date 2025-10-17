@@ -9,12 +9,12 @@ Configuring AWS Simple Email Service (SES) primarily revolves around establishin
 
 **•	Send Emails using Postman**
 
-## 3.1.	Sign Up for AWS and Access SES
+## 1.1.	Sign Up for AWS and Access SES
 •	If you don't have one, create an AWS account.
 
 •	Navigate to the SES console in the AWS Management Console.
 
-## 3.2.	Verify an Email Address or Domain (Identity Management)
+## 1.2.	Verify an Email Address or Domain (Identity Management)
 **•	Purpose:** AWS requires you to prove ownership of the email address or domain you want to send emails to. This helps prevent spam and ensures legitimate use.
 
 **•	Steps:**
@@ -32,12 +32,30 @@ Configuring AWS Simple Email Service (SES) primarily revolves around establishin
 
 <img width="1131" height="362" alt="image" src="https://github.com/user-attachments/assets/2a9f751a-371f-432c-8806-7674201f1f6c" />
 
-## 3.4.	Send Emails using Postman
+
+## 1.3.	Create IAM User and Policies
+**•	Purpose:** You'll need an IAM user with appropriate permissions to make API calls to SES. It's best practice not to use your root AWS account credentials.
+
+**•	Steps:**
+
+> 	Go to the IAM console.
+
+> 	Create a new IAM user.
+
+> 	Attach a policy to this user. For sending emails, a policy like AmazonSESFullAccess or AmazonSESSendingAccess (more restrictive and often preferred for just sending) can be used. You can also create a custom policy.
+
+> 	Generate access keys (Access Key ID and Secret Access Key) for this user. Store these securely! You'll use them to authenticate your API requests.
+
+<img width="1131" height="392" alt="image" src="https://github.com/user-attachments/assets/dfab11e3-6464-49d0-9a2e-8fde79e5c625" />
+<img width="1131" height="260" alt="image" src="https://github.com/user-attachments/assets/c34f3dd1-06d1-4612-936d-4a7fa44fd23e" />
+
+
+## 1.4.	Send Emails using Postman
 Testing the AWS SES REST API with Postman is a great way to understand how the API works and to debug your requests outside of code. The main challenge with AWS APIs in tools like Postman is handling authentication, as AWS uses a signature-based authentication process (Signature Version 4).
 
 **Here's a breakdown of the information you'll need and the steps to take:**
 
-### 3.4.1. Key Information Needed:
+### 1.4.1. Key Information Needed:
 **1.	AWS Access Key ID and Secret Access Key:**
 
 > These are the credentials for your IAM user that has ses:SendEmail or ses:SendRawEmail permissions.
@@ -62,7 +80,7 @@ Testing the AWS SES REST API with Postman is a great way to understand how the A
 
 > 	This is where you define the email's content, sender, and recipients. The format is x-www-form-urlencoded.
 
-**> 	Common Parameters for SendEmail:**
+**Common Parameters for SendEmail:**
 
 > 	Action: SendEmail
 
